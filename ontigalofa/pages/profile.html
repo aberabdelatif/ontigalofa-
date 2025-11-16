@@ -1,0 +1,284 @@
+<section id="profile-page" class="page">
+    <div class="container">
+        <div class="page-section">
+            <div class="profile-header">
+                <div style="width: 100px; height: 100px; background: var(--primary-color); border-radius: 50%; display: flex; align-items: center; justify-content: center; margin: 0 auto 1rem; color: white; font-size: 2rem;">
+                    <i class="fas fa-user"></i>
+                </div>
+                <h1 id="profile-username" data-lang="fr">Mon Profil</h1>
+                <h1 id="profile-username-ar" class="hidden" data-lang="ar">ملفي الشخصي</h1>
+                <p id="profile-email" class="text-muted">Chargement...</p>
+            </div>
+
+            <div class="profile-stats">
+                <div class="profile-stat">
+                    <i class="fas fa-paw" style="font-size: 2rem; color: var(--primary-color); margin-bottom: 1rem;"></i>
+                    <h3 id="animals-count">0</h3>
+                    <p data-lang="fr">Animaux Ajoutés</p>
+                    <p data-lang="ar" class="hidden">حيوانات مضافة</p>
+                </div>
+                <div class="profile-stat">
+                    <i class="fas fa-heart" style="font-size: 2rem; color: var(--primary-color); margin-bottom: 1rem;"></i>
+                    <h3 id="adoptions-count">0</h3>
+                    <p data-lang="fr">Demandes d'Adoption</p>
+                    <p data-lang="ar" class="hidden">طلبات التبني</p>
+                </div>
+                <div class="profile-stat">
+                    <i class="fas fa-calendar" style="font-size: 2rem; color: var(--primary-color); margin-bottom: 1rem;"></i>
+                    <h3 id="member-since">-</h3>
+                    <p data-lang="fr">Membre Depuis</p>
+                    <p data-lang="ar" class="hidden">عضو منذ</p>
+                </div>
+            </div>
+
+            <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 2rem; margin-top: 2rem;">
+                <!-- Informations Personnelles -->
+                <div class="form-container">
+                    <h3 data-lang="fr">Informations Personnelles</h3>
+                    <h3 data-lang="ar" class="hidden">المعلومات الشخصية</h3>
+                    
+                    <div class="form-group">
+                        <label data-lang="fr">Email</label>
+                        <label data-lang="ar" class="hidden">البريد الإلكتروني</label>
+                        <input type="email" id="profile-email-input" readonly>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label data-lang="fr">Téléphone</label>
+                        <label data-lang="ar" class="hidden">الهاتف</label>
+                        <input type="tel" id="profile-phone-input">
+                    </div>
+                    
+                    <div class="form-group">
+                        <label data-lang="fr">Intérêts pour les Animaux</label>
+                        <label data-lang="ar" class="hidden">الاهتمامات بالحيوانات</label>
+                        <textarea id="profile-interests-input" rows="3" placeholder="Ex: Chiens, Chats, Oiseaux..."></textarea>
+                    </div>
+                    
+                    <button class="btn-primary" onclick="updateProfile()" data-lang="fr">
+                        <i class="fas fa-save"></i> Mettre à jour
+                    </button>
+                    <button class="btn-primary hidden" onclick="updateProfile()" data-lang="ar">
+                        <i class="fas fa-save"></i> تحديث
+                    </button>
+                </div>
+
+                <!-- Mes Animaux -->
+                <div class="form-container">
+                    <h3 data-lang="fr">Mes Animaux</h3>
+                    <h3 data-lang="ar" class="hidden">حيواناتي</h3>
+                    
+                    <div id="user-animals-list">
+                        <p data-lang="fr" class="text-muted">Chargement de vos animaux...</p>
+                        <p data-lang="ar" class="hidden text-muted">جاري تحميل حيواناتك...</p>
+                    </div>
+                    
+                    <div style="margin-top: 1rem;">
+                        <button class="btn-secondary" data-page="add-animal" data-lang="fr">
+                            <i class="fas fa-plus"></i> Ajouter un Animal
+                        </button>
+                        <button class="btn-secondary hidden" data-page="add-animal" data-lang="ar">
+                            <i class="fas fa-plus"></i> إضافة حيوان
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Mes Demandes d'Adoption -->
+                <div class="form-container">
+                    <h3 data-lang="fr">Mes Demandes d'Adoption</h3>
+                    <h3 data-lang="ar" class="hidden">طلبات التبني الخاصة بي</h3>
+                    
+                    <div id="user-adoption-requests">
+                        <p data-lang="fr" class="text-muted">Chargement de vos demandes...</p>
+                        <p data-lang="ar" class="hidden text-muted">جاري تحميل طلباتك...</p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Section Paramètres -->
+            <div class="form-container" style="margin-top: 2rem;">
+                <h3 data-lang="fr">Paramètres du Compte</h3>
+                <h3 data-lang="ar" class="hidden">إعدادات الحساب</h3>
+                
+                <div style="display: flex; gap: 1rem; flex-wrap: wrap;">
+                    <button class="btn-secondary" onclick="changePassword()" data-lang="fr">
+                        <i class="fas fa-key"></i> Changer le Mot de Passe
+                    </button>
+                    <button class="btn-secondary hidden" onclick="changePassword()" data-lang="ar">
+                        <i class="fas fa-key"></i> تغيير كلمة المرور
+                    </button>
+                    
+                    <button class="btn-secondary" style="background: #f44336; color: white;" onclick="deleteAccount()" data-lang="fr">
+                        <i class="fas fa-trash"></i> Supprimer le Compte
+                    </button>
+                    <button class="btn-secondary hidden" style="background: #f44336; color: white;" onclick="deleteAccount()" data-lang="ar">
+                        <i class="fas fa-trash"></i> حذف الحساب
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // تحميل البيانات عند فتح صفحة الملف الشخصي
+        document.addEventListener('DOMContentLoaded', function() {
+            if (document.getElementById('profile-page').classList.contains('active')) {
+                loadProfilePage();
+            }
+        });
+
+        async function loadProfilePage() {
+            if (!window.authModule.currentUser) {
+                window.authModule.showMessage('Veuillez vous connecter pour accéder à votre profil', 'error');
+                window.loadPage('home');
+                return;
+            }
+
+            await loadUserProfile();
+            await loadUserAnimals();
+            await loadUserAdoptionRequests();
+            await loadUserStats();
+        }
+
+        async function loadUserProfile() {
+            try {
+                const { data: profile, error } = await window.authModule.supabase
+                    .from('users')
+                    .select('*')
+                    .eq('id', window.authModule.currentUser.id)
+                    .single();
+
+                if (profile && !error) {
+                    document.getElementById('profile-email').textContent = profile.email;
+                    document.getElementById('profile-email-input').value = profile.email;
+                    document.getElementById('profile-phone-input').value = profile.phone || '';
+                    document.getElementById('profile-interests-input').value = profile.interests || '';
+                    
+                    // تاريخ التسجيل
+                    const joinDate = new Date(profile.created_at).toLocaleDateString();
+                    document.getElementById('member-since').textContent = joinDate;
+                }
+            } catch (error) {
+                console.error('Erreur chargement profil:', error);
+            }
+        }
+
+        async function loadUserAnimals() {
+            try {
+                const { data: animals, error } = await window.authModule.supabase
+                    .from('animals')
+                    .select('*')
+                    .eq('owner_id', window.authModule.currentUser.id)
+                    .order('created_at', { ascending: false });
+
+                const animalsList = document.getElementById('user-animals-list');
+                
+                if (animals && animals.length > 0) {
+                    animalsList.innerHTML = animals.map(animal => `
+                        <div style="border: 1px solid #ddd; border-radius: 8px; padding: 1rem; margin-bottom: 1rem;">
+                            <div style="display: flex; justify-content: between; align-items: start;">
+                                <div>
+                                    <h4 style="margin: 0 0 0.5rem 0;">${animal.name}</h4>
+                                    <p style="margin: 0; color: #666;">${animal.type} • ${animal.breed || 'Race non spécifiée'}</p>
+                                    <span class="status ${animal.status}" style="margin-top: 0.5rem;">${animal.status}</span>
+                                </div>
+                                <button class="btn-secondary" onclick="editAnimal('${animal.id}')" style="padding: 0.25rem 0.5rem; font-size: 0.8rem;">
+                                    <i class="fas fa-edit"></i>
+                                </button>
+                            </div>
+                        </div>
+                    `).join('');
+                } else {
+                    animalsList.innerHTML = `
+                        <p data-lang="fr" class="text-muted">Vous n'avez pas encore ajouté d'animaux.</p>
+                        <p data-lang="ar" class="hidden text-muted">لم تقم بإضافة أي حيوانات بعد.</p>
+                    `;
+                }
+            } catch (error) {
+                console.error('Erreur chargement animaux utilisateur:', error);
+            }
+        }
+
+        async function loadUserAdoptionRequests() {
+            try {
+                const { data: requests, error } = await window.authModule.supabase
+                    .from('adoption_requests')
+                    .select(`
+                        *,
+                        animals (name, type)
+                    `)
+                    .eq('user_id', window.authModule.currentUser.id)
+                    .order('created_at', { ascending: false });
+
+                const requestsList = document.getElementById('user-adoption-requests');
+                
+                if (requests && requests.length > 0) {
+                    requestsList.innerHTML = requests.map(request => `
+                        <div style="border: 1px solid #ddd; border-radius: 8px; padding: 1rem; margin-bottom: 1rem;">
+                            <h4 style="margin: 0 0 0.5rem 0;">${request.animals.name}</h4>
+                            <p style="margin: 0; color: #666;">${request.animals.type}</p>
+                            <span class="status ${request.status}" style="margin-top: 0.5rem;">${request.status}</span>
+                            <p style="margin: 0.5rem 0 0 0; font-size: 0.9rem; color: #666;">
+                                Demandé le ${new Date(request.created_at).toLocaleDateString()}
+                            </p>
+                        </div>
+                    `).join('');
+                } else {
+                    requestsList.innerHTML = `
+                        <p data-lang="fr" class="text-muted">Vous n'avez pas encore fait de demandes d'adoption.</p>
+                        <p data-lang="ar" class="hidden text-muted">لم تقم بأي طلبات تبني بعد.</p>
+                    `;
+                }
+            } catch (error) {
+                console.error('Erreur chargement demandes adoption:', error);
+            }
+        }
+
+        async function loadUserStats() {
+            try {
+                const stats = await animalsManager.getUserStats(window.authModule.currentUser.id);
+                document.getElementById('animals-count').textContent = stats.animals;
+                document.getElementById('adoptions-count').textContent = stats.adoptionRequests;
+            } catch (error) {
+                console.error('Erreur chargement statistiques:', error);
+            }
+        }
+
+        async function updateProfile() {
+            try {
+                const phone = document.getElementById('profile-phone-input').value;
+                const interests = document.getElementById('profile-interests-input').value;
+
+                const { error } = await window.authModule.supabase
+                    .from('users')
+                    .update({
+                        phone: phone,
+                        interests: interests,
+                        updated_at: new Date().toISOString()
+                    })
+                    .eq('id', window.authModule.currentUser.id);
+
+                if (error) throw error;
+
+                window.authModule.showMessage('Profil mis à jour avec succès!', 'success');
+            } catch (error) {
+                console.error('Erreur mise à jour profil:', error);
+                window.authModule.showMessage('Erreur lors de la mise à jour du profil', 'error');
+            }
+        }
+
+        function changePassword() {
+            window.authModule.showMessage('Fonctionnalité de changement de mot de passe à venir', 'info');
+        }
+
+        function deleteAccount() {
+            if (confirm('Êtes-vous sûr de vouloir supprimer votre compte ? Cette action est irréversible.')) {
+                window.authModule.showMessage('Fonctionnalité de suppression de compte à venir', 'info');
+            }
+        }
+
+        function editAnimal(animalId) {
+            window.authModule.showMessage('Fonctionnalité d\'édition à venir', 'info');
+        }
+    </script>
+</section>

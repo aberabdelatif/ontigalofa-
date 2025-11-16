@@ -1,0 +1,222 @@
+<!DOCTYPE html>
+<html lang="fr" dir="ltr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Ontigalofa - Plateforme de Don d'Animaux</title>
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="css/responsive.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body>
+    <!-- Barre de navigation -->
+    <nav class="navbar">
+        <div class="nav-container">
+            <div class="logo">
+                <i class="fas fa-paw"></i>
+                <h1>Ontigalofa</h1>
+            </div>
+            <ul class="nav-menu">
+                <li><a href="#home" class="nav-link">Accueil</a></li>
+                <li><a href="#animals" class="nav-link">Animaux</a></li>
+                <li><a href="#lost-pets" class="nav-link">Perdus</a></li>
+                <li><a href="#about" class="nav-link">À propos</a></li>
+                <li><a href="#contact" class="nav-link">Contact</a></li>
+                <li id="auth-buttons">
+                    <button id="login-btn" class="btn-secondary">Connexion</button>
+                    <button id="register-btn" class="btn-primary">Créer un compte</button>
+                </li>
+                <li id="user-menu" class="hidden">
+                    <a href="#profile" id="profile-link" class="nav-link">Profil</a>
+                    <button id="logout-btn" class="btn-secondary">Déconnexion</button>
+                </li>
+            </ul>
+            <div class="language-switcher">
+                <button id="lang-fr" class="lang-btn active">Français</button>
+                <button id="lang-ar" class="lang-btn">العربية</button>
+            </div>
+            <div class="hamburger">
+                <span></span>
+                <span></span>
+                <span></span>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Section principale -->
+    <section id="home" class="hero">
+        <div class="hero-content">
+            <h2 data-lang="fr">Aidez un animal qui a besoin d'un foyer chaleureux</h2>
+            <h2 data-lang="ar" class="hidden">ساعد حيوانًا يحتاج إلى منزل دافئ</h2>
+            <p data-lang="fr">La plateforme Ontigalofa connecte les animaux dans le besoin avec des personnes attentionnées</p>
+            <p data-lang="ar" class="hidden">منصة Ontigalofa تربط بين الحيوانات المحتاجة وأشخاص يهتمون برعايتها</p>
+            <div class="hero-buttons">
+                <button id="cta-btn" class="btn-primary" data-lang="fr">Commencez maintenant</button>
+                <button id="cta-btn-ar" class="btn-primary hidden" data-lang="ar">ابدأ رحلتك الآن</button>
+                <button id="learn-more" class="btn-secondary" data-lang="fr">En savoir plus</button>
+                <button id="learn-more-ar" class="btn-secondary hidden" data-lang="ar">تعرف أكثر</button>
+            </div>
+        </div>
+        <div class="hero-image">
+            <img src="images/hero-animals.png" alt="Animaux domestiques" onerror="this.src='https://via.placeholder.com/600x400/4CAF50/FFFFFF?text=Ontigalofa+Animals'">
+        </div>
+    </section>
+
+    <!-- Statistiques -->
+    <section class="stats">
+        <div class="container">
+            <div class="stats-grid">
+                <div class="stat-card">
+                    <i class="fas fa-paw"></i>
+                    <h3 data-lang="fr">Animaux adoptés</h3>
+                    <h3 data-lang="ar" class="hidden">حيوان تم تبنيهم</h3>
+                    <span class="stat-number" id="adopted-count">0</span>
+                </div>
+                <div class="stat-card">
+                    <i class="fas fa-home"></i>
+                    <h3 data-lang="fr">Familles heureuses</h3>
+                    <h3 data-lang="ar" class="hidden">عائلة سعيدة</h3>
+                    <span class="stat-number" id="families-count">0</span>
+                </div>
+                <div class="stat-card">
+                    <i class="fas fa-heart"></i>
+                    <h3 data-lang="fr">Bénévoles</h3>
+                    <h3 data-lang="ar" class="hidden">متطوع</h3>
+                    <span class="stat-number" id="volunteers-count">0</span>
+                </div>
+                <div class="stat-card">
+                    <i class="fas fa-search"></i>
+                    <h3 data-lang="fr">Animaux retrouvés</h3>
+                    <h3 data-lang="ar" class="hidden">حيوان وجدوا</h3>
+                    <span class="stat-number" id="found-count">0</span>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Animaux disponibles -->
+    <section id="animals" class="section">
+        <div class="container">
+            <h2 data-lang="fr">Animaux disponibles pour adoption</h2>
+            <h2 data-lang="ar" class="hidden">الحيوانات المتاحة للتبني</h2>
+            <div class="search-bar">
+                <input type="text" id="search-input" placeholder="Rechercher par type d'animal..." data-lang="fr">
+                <input type="text" id="search-input-ar" class="hidden" placeholder="ابحث حسب نوع الحيوان..." data-lang="ar">
+                <button id="search-btn" class="btn-primary" data-lang="fr">Rechercher</button>
+                <button id="search-btn-ar" class="btn-primary hidden" data-lang="ar">بحث</button>
+            </div>
+            <div class="filters">
+                <select id="type-filter">
+                    <option value="" data-lang="fr">Tous les types</option>
+                    <option value="" data-lang="ar" class="hidden">جميع الأنواع</option>
+                    <option value="Chien" data-lang="fr">Chien</option>
+                    <option value="Chien" data-lang="ar" class="hidden">كلب</option>
+                    <option value="Chat" data-lang="fr">Chat</option>
+                    <option value="Chat" data-lang="ar" class="hidden">قطة</option>
+                    <option value="Oiseau" data-lang="fr">Oiseau</option>
+                    <option value="Oiseau" data-lang="ar" class="hidden">طائر</option>
+                    <option value="Autre" data-lang="fr">Autre</option>
+                    <option value="Autre" data-lang="ar" class="hidden">أخرى</option>
+                </select>
+            </div>
+            <div id="animals-grid" class="animals-grid">
+                <!-- Rempli par les animaux de la base de données -->
+            </div>
+        </div>
+    </section>
+
+    <!-- Animaux perdus -->
+    <section id="lost-pets" class="section bg-light">
+        <div class="container">
+            <h2 data-lang="fr">Annonces d'animaux perdus</h2>
+            <h2 data-lang="ar" class="hidden">الإعلانات عن الحيوانات المفقودة</h2>
+            <div id="lost-pets-grid" class="animals-grid">
+                <!-- Rempli par les annonces de la base de données -->
+            </div>
+        </div>
+    </section>
+
+    <!-- Modales d'authentification -->
+    <div id="auth-modal" class="modal hidden">
+        <div class="modal-content">
+            <span class="close">&times;</span>
+            <div id="login-form" class="auth-form">
+                <h2 data-lang="fr">Connexion</h2>
+                <h2 data-lang="ar" class="hidden">تسجيل الدخول</h2>
+                <form id="login-form-element">
+                    <input type="email" id="login-email" placeholder="E-mail" data-lang="fr" required>
+                    <input type="email" id="login-email-ar" class="hidden" placeholder="البريد الإلكتروني" data-lang="ar" required>
+                    <input type="password" id="login-password" placeholder="Mot de passe" data-lang="fr" required>
+                    <input type="password" id="login-password-ar" class="hidden" placeholder="كلمة المرور" data-lang="ar" required>
+                    <button type="submit" class="btn-primary" data-lang="fr">Se connecter</button>
+                    <button type="submit" class="btn-primary hidden" data-lang="ar">تسجيل الدخول</button>
+                </form>
+                <p data-lang="fr">Vous n'avez pas de compte ? <a href="#" id="switch-to-register">Inscrivez-vous maintenant</a></p>
+                <p data-lang="ar" class="hidden">ليس لديك حساب؟ <a href="#" id="switch-to-register-ar">سجل الآن</a></p>
+            </div>
+            <div id="register-form" class="auth-form hidden">
+                <h2 data-lang="fr">Créer un nouveau compte</h2>
+                <h2 data-lang="ar" class="hidden">إنشاء حساب جديد</h2>
+                <form id="register-form-element">
+                    <input type="email" id="register-email" placeholder="E-mail" data-lang="fr" required>
+                    <input type="email" id="register-email-ar" class="hidden" placeholder="البريد الإلكتروني" data-lang="ar" required>
+                    <input type="tel" id="register-phone" placeholder="Numéro de téléphone" data-lang="fr">
+                    <input type="tel" id="register-phone-ar" class="hidden" placeholder="رقم الهاتف" data-lang="ar">
+                    <textarea id="register-interests" placeholder="Vos intérêts pour les animaux" data-lang="fr"></textarea>
+                    <textarea id="register-interests-ar" class="hidden" placeholder="اهتماماتك بالحيوانات" data-lang="ar"></textarea>
+                    <input type="number" id="register-personality" placeholder="Score de personnalité (1-10)" data-lang="fr" min="1" max="10">
+                    <input type="number" id="register-personality-ar" class="hidden" placeholder="الدرجة الشخصية (1-10)" data-lang="ar" min="1" max="10">
+                    <input type="password" id="register-password" placeholder="Mot de passe" data-lang="fr" required>
+                    <input type="password" id="register-password-ar" class="hidden" placeholder="كلمة المرور" data-lang="ar" required>
+                    <button type="submit" class="btn-primary" data-lang="fr">Créer un compte</button>
+                    <button type="submit" class="btn-primary hidden" data-lang="ar">إنشاء حساب</button>
+                </form>
+                <p data-lang="fr">Vous avez déjà un compte ? <a href="#" id="switch-to-login">Se connecter</a></p>
+                <p data-lang="ar" class="hidden">لديك حساب بالفعل؟ <a href="#" id="switch-to-login-ar">سجل الدخول</a></p>
+            </div>
+        </div>
+    </div>
+
+    <!-- Pied de page -->
+    <footer>
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-section">
+                    <div class="logo">
+                        <i class="fas fa-paw"></i>
+                        <h2>Ontigalofa</h2>
+                    </div>
+                    <p data-lang="fr">Plateforme franco-arabe dédiée à aider les animaux et à leur trouver des foyers chaleureux</p>
+                    <p data-lang="ar" class="hidden">منصة عربية فرنسية مخصصة لمساعدة الحيوانات وإيجاد منازل دافئة لها</p>
+                </div>
+                <div class="footer-section">
+                    <h3 data-lang="fr">Liens rapides</h3>
+                    <h3 data-lang="ar" class="hidden">روابط سريعة</h3>
+                    <ul>
+                        <li><a href="#home" data-lang="fr">Accueil</a></li>
+                        <li><a href="#home" data-lang="ar" class="hidden">الرئيسية</a></li>
+                        <li><a href="#animals" data-lang="fr">Animaux</a></li>
+                        <li><a href="#animals" data-lang="ar" class="hidden">الحيوانات</a></li>
+                        <li><a href="#lost-pets" data-lang="fr">Perdus</a></li>
+                        <li><a href="#lost-pets" data-lang="ar" class="hidden">مفقود</a></li>
+                    </ul>
+                </div>
+                <div class="footer-section">
+                    <h3 data-lang="fr">Contactez-nous</h3>
+                    <h3 data-lang="ar" class="hidden">اتصل بنا</h3>
+                    <p><i class="fas fa-envelope"></i> contact@ontigalofa.com</p>
+                    <p><i class="fas fa-phone"></i> +212 123 456 789</p>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>&copy; 2023 Ontigalofa. <span data-lang="fr">Tous droits réservés</span><span data-lang="ar" class="hidden">جميع الحقوق محفوظة</span></p>
+            </div>
+        </div>
+    </footer>
+
+    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js"></script>
+    <script src="js/auth.js"></script>
+    <script src="js/app.js"></script>
+    <script src="js/animals.js"></script>
+</body>
+</html>

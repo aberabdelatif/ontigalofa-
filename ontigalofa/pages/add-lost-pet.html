@@ -1,0 +1,200 @@
+<section id="add-lost-pet-page" class="page">
+    <div class="container">
+        <div class="page-section">
+            <div class="form-container">
+                <h1 data-lang="fr">Signaler un Animal Perdu</h1>
+                <h1 data-lang="ar" class="hidden">الإبلاغ عن حيوان مفقود</h1>
+                <p data-lang="fr" style="margin-bottom: 2rem; color: #666;">
+                    Aidez-nous à retrouver votre animal en partageant ces informations.
+                </p>
+                <p data-lang="ar" class="hidden" style="margin-bottom: 2rem; color: #666;">
+                    ساعدنا في العثور على حيوانك من خلال مشاركة هذه المعلومات.
+                </p>
+
+                <form id="add-lost-pet-form">
+                    <div class="form-group">
+                        <label for="pet-name" data-lang="fr">Nom de l'animal *</label>
+                        <label for="pet-name" data-lang="ar" class="hidden">اسم الحيوان *</label>
+                        <input type="text" id="pet-name" name="name" required>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="pet-type" data-lang="fr">Type d'animal *</label>
+                        <label for="pet-type" data-lang="ar" class="hidden">نوع الحيوان *</label>
+                        <select id="pet-type" name="type" required>
+                            <option value="" data-lang="fr">Sélectionnez un type</option>
+                            <option value="" data-lang="ar" class="hidden">اختر نوعًا</option>
+                            <option value="Chien" data-lang="fr">Chien</option>
+                            <option value="Chien" data-lang="ar" class="hidden">كلب</option>
+                            <option value="Chat" data-lang="fr">Chat</option>
+                            <option value="Chat" data-lang="ar" class="hidden">قطة</option>
+                            <option value="Oiseau" data-lang="fr">Oiseau</option>
+                            <option value="Oiseau" data-lang="ar" class="hidden">طائر</option>
+                            <option value="Rongeur" data-lang="fr">Rongeur</option>
+                            <option value="Rongeur" data-lang="ar" class="hidden">قارض</option>
+                            <option value="Reptile" data-lang="fr">Reptile</option>
+                            <option value="Reptile" data-lang="ar" class="hidden">زاحف</option>
+                            <option value="Autre" data-lang="fr">Autre</option>
+                            <option value="Autre" data-lang="ar" class="hidden">أخرى</option>
+                        </select>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="pet-breed" data-lang="fr">Race</label>
+                        <label for="pet-breed" data-lang="ar" class="hidden">السلالة</label>
+                        <input type="text" id="pet-breed" name="breed" placeholder="Ex: Labrador, Persan...">
+                    </div>
+
+                    <div class="form-group">
+                        <label for="pet-description" data-lang="fr">Description *</label>
+                        <label for="pet-description" data-lang="ar" class="hidden">الوصف *</label>
+                        <textarea id="pet-description" name="description" rows="4" required placeholder="Décrivez l'animal, signes distinctifs, couleur, taille..."></textarea>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="pet-location" data-lang="fr">Dernier lieu où il a été vu *</label>
+                        <label for="pet-location" data-lang="ar" class="hidden">آخر مكان شوهد فيه *</label>
+                        <input type="text" id="pet-location" name="last_seen_location" required placeholder="Ex: Rue Mohammed V, Casablanca">
+                    </div>
+
+                    <div class="form-group">
+                        <label for="pet-date" data-lang="fr">Date de disparition</label>
+                        <label for="pet-date" data-lang="ar" class="hidden">تاريخ الاختفاء</label>
+                        <input type="datetime-local" id="pet-date" name="lost_date">
+                    </div>
+
+                    <div class="form-group">
+                        <label for="pet-contact" data-lang="fr">Informations de contact *</label>
+                        <label for="pet-contact" data-lang="ar" class="hidden">معلومات الاتصال *</label>
+                        <input type="text" id="pet-contact" name="contact_info" required placeholder="Votre numéro de téléphone ou email">
+                    </div>
+
+                    <div class="form-group">
+                        <label for="pet-image" data-lang="fr">URL de l'image</label>
+                        <label for="pet-image" data-lang="ar" class="hidden">رابط الصورة</label>
+                        <input type="url" id="pet-image" name="image_url" placeholder="https://example.com/image.jpg">
+                        <small data-lang="fr" style="color: #666; font-size: 0.8rem;">
+                            Une photo récente augmente les chances de retrouver l'animal
+                        </small>
+                        <small data-lang="ar" class="hidden" style="color: #666; font-size: 0.8rem;">
+                            تزيد الصورة الحديثة من فرص العثور على الحيوان
+                        </small>
+                    </div>
+
+                    <div class="form-group">
+                        <label data-lang="fr">Caractéristiques distinctives</label>
+                        <label data-lang="ar" class="hidden">الخصائص المميزة</label>
+                        <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 1rem;">
+                            <label style="display: flex; align-items: center; gap: 0.5rem;">
+                                <input type="checkbox" name="collar">
+                                <span data-lang="fr">Porte un collier</span>
+                                <span data-lang="ar" class="hidden">يرتدي طوقًا</span>
+                            </label>
+                            <label style="display: flex; align-items: center; gap: 0.5rem;">
+                                <input type="checkbox" name="microchipped">
+                                <span data-lang="fr">Puce électronique</span>
+                                <span data-lang="ar" class="hidden">رقاقة إلكترونية</span>
+                            </label>
+                            <label style="display: flex; align-items: center; gap: 0.5rem;">
+                                <input type="checkbox" name="special_marks">
+                                <span data-lang="fr">Marques spéciales</span>
+                                <span data-lang="ar" class="hidden">علامات خاصة</span>
+                            </label>
+                        </div>
+                    </div>
+
+                    <div style="background: #e3f2fd; border: 1px solid #bbdefb; border-radius: 8px; padding: 1.5rem; margin: 2rem 0;">
+                        <h4 style="color: #1565c0; margin-bottom: 1rem;" data-lang="fr">
+                            <i class="fas fa-lightbulb"></i> Conseils pour retrouver votre animal
+                        </h4>
+                        <h4 style="color: #1565c0; margin-bottom: 1rem;" class="hidden" data-lang="ar">
+                            <i class="fas fa-lightbulb"></i> نصائح للعثور على حيوانك
+                        </h4>
+                        <ul style="color: #1565c0;">
+                            <li data-lang="fr">Cherchez dans les environs immédiats</li>
+                            <li data-lang="ar" class="hidden">ابحث في المناطق المحيطة المباشرة</li>
+                            <li data-lang="fr">Contactez les refuges locaux</li>
+                            <li data-lang="ar" class="hidden">اتصل بالملاجئ المحلية</li>
+                            <li data-lang="fr">Affichez des flyers dans le quartier</li>
+                            <li data-lang="ar" class="hidden">انشر منشورات في الحي</li>
+                            <li data-lang="fr">Vérifiez les groupes Facebook locaux</li>
+                            <li data-lang="ar" class="hidden">تحقق من المجموعات المحلية على Facebook</li>
+                        </ul>
+                    </div>
+
+                    <div style="display: flex; gap: 1rem; margin-top: 2rem;">
+                        <button type="submit" class="btn-primary" data-lang="fr">
+                            <i class="fas fa-bell"></i> Signaler la Disparition
+                        </button>
+                        <button type="submit" class="btn-primary hidden" data-lang="ar">
+                            <i class="fas fa-bell"></i> الإبلاغ عن الاختفاء
+                        </button>
+                        
+                        <button type="button" class="btn-secondary" data-page="lost-pets" data-lang="fr">
+                            Annuler
+                        </button>
+                        <button type="button" class="btn-secondary hidden" data-page="lost-pets" data-lang="ar">
+                            إلغاء
+                        </button>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // تحميل الصفحة
+        document.addEventListener('DOMContentLoaded', function() {
+            if (document.getElementById('add-lost-pet-page').classList.contains('active')) {
+                loadAddLostPetPage();
+            }
+        });
+
+        function loadAddLostPetPage() {
+            // التحقق من تسجيل الدخول
+            if (!window.authModule.currentUser) {
+                window.authModule.showMessage('Veuillez vous connecter pour signaler un animal perdu', 'error');
+                window.loadPage('home');
+                return;
+            }
+
+            // إعداد التاريخ الحالي كقيمة افتراضية
+            const now = new Date();
+            const localDateTime = now.toISOString().slice(0, 16);
+            document.getElementById('pet-date').value = localDateTime;
+
+            // إعداد نموذج الإضافة
+            const form = document.getElementById('add-lost-pet-form');
+            form.addEventListener('submit', handleAddLostPet);
+        }
+
+        async function handleAddLostPet(e) {
+            e.preventDefault();
+
+            if (!window.authModule.currentUser) {
+                window.authModule.showMessage('Veuillez vous connecter pour signaler un animal perdu', 'error');
+                return;
+            }
+
+            const formData = new FormData(e.target);
+            const petData = {
+                name: formData.get('name'),
+                type: formData.get('type'),
+                breed: formData.get('breed'),
+                description: formData.get('description'),
+                last_seen_location: formData.get('last_seen_location'),
+                contact_info: formData.get('contact_info'),
+                image_url: formData.get('image_url') || null,
+                user_id: window.authModule.currentUser.id
+            };
+
+            try {
+                await animalsManager.addLostPet(petData);
+                e.target.reset();
+                window.loadPage('lost-pets');
+            } catch (error) {
+                console.error('Erreur signalement animal perdu:', error);
+            }
+        }
+    </script>
+</section>

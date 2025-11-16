@@ -1,0 +1,147 @@
+<section id="lost-pets-page" class="page">
+    <div class="container">
+        <div class="page-section">
+            <div style="display: flex; justify-content: between; align-items: center; margin-bottom: 2rem; flex-wrap: wrap; gap: 1rem;">
+                <div>
+                    <h1 data-lang="fr">Animaux Perdus</h1>
+                    <h1 data-lang="ar" class="hidden">الحيوانات المفقودة</h1>
+                    <p data-lang="fr">Aidez à retrouver ces animaux perdus en partageant l'information</p>
+                    <p data-lang="ar" class="hidden">ساعد في العثور على هذه الحيوانات المفقودة بمشاركة المعلومات</p>
+                </div>
+                <div class="add-buttons hidden">
+                    <button class="btn-primary" data-page="add-lost-pet" data-lang="fr">
+                        <i class="fas fa-plus"></i> Signaler un Animal Perdu
+                    </button>
+                    <button class="btn-primary hidden" data-page="add-lost-pet" data-lang="ar">
+                        <i class="fas fa-plus"></i> الإبلاغ عن حيوان مفقود
+                    </button>
+                </div>
+            </div>
+
+            <div class="search-bar">
+                <input type="text" id="lost-pets-search-input" placeholder="Rechercher un animal perdu..." data-lang="fr">
+                <input type="text" id="lost-pets-search-input-ar" class="hidden" placeholder="ابحث عن حيوان مفقود..." data-lang="ar">
+                <button class="btn-primary" onclick="performLostPetsSearch()" data-lang="fr">Rechercher</button>
+                <button class="btn-primary hidden" onclick="performLostPetsSearch()" data-lang="ar">بحث</button>
+            </div>
+
+            <div class="filters">
+                <select id="lost-pets-type-filter" onchange="filterLostPetsByType()">
+                    <option value="" data-lang="fr">Tous les types</option>
+                    <option value="" data-lang="ar" class="hidden">جميع الأنواع</option>
+                    <option value="Chien" data-lang="fr">Chien</option>
+                    <option value="Chien" data-lang="ar" class="hidden">كلب</option>
+                    <option value="Chat" data-lang="fr">Chat</option>
+                    <option value="Chat" data-lang="ar" class="hidden">قطة</option>
+                    <option value="Oiseau" data-lang="fr">Oiseau</option>
+                    <option value="Oiseau" data-lang="ar" class="hidden">طائر</option>
+                    <option value="Autre" data-lang="fr">Autre</option>
+                    <option value="Autre" data-lang="ar" class="hidden">أخرى</option>
+                </select>
+
+                <select id="lost-pets-location-filter" onchange="filterLostPetsByLocation()">
+                    <option value="" data-lang="fr">Toutes les localisations</option>
+                    <option value="" data-lang="ar" class="hidden">جميع المواقع</option>
+                    <option value="Casablanca" data-lang="fr">Casablanca</option>
+                    <option value="Casablanca" data-lang="ar" class="hidden">الدار البيضاء</option>
+                    <option value="Rabat" data-lang="fr">Rabat</option>
+                    <option value="Rabat" data-lang="ar" class="hidden">الرباط</option>
+                    <option value="Marrakech" data-lang="fr">Marrakech</option>
+                    <option value="Marrakech" data-lang="ar" class="hidden">مراكش</option>
+                </select>
+            </div>
+
+            <div id="lost-pets-grid" class="animals-grid">
+                <!-- سيتم ملؤها بالحيوانات المفقودة من JavaScript -->
+                <div class="loading-lost-pets">
+                    <i class="fas fa-spinner fa-spin"></i>
+                    <p data-lang="fr">Chargement des animaux perdus...</p>
+                    <p data-lang="ar" class="hidden">جاري تحميل الحيوانات المفقودة...</p>
+                </div>
+            </div>
+
+            <div id="no-lost-pets-found" class="hidden" style="text-align: center; padding: 3rem;">
+                <i class="fas fa-search" style="font-size: 3rem; color: #ccc; margin-bottom: 1rem;"></i>
+                <h3 data-lang="fr">Aucun animal perdu trouvé</h3>
+                <h3 data-lang="ar" class="hidden">لم يتم العثور على حيوانات مفقودة</h3>
+                <p data-lang="fr">Aucun animal perdu ne correspond à vos critères de recherche.</p>
+                <p data-lang="ar" class="hidden">لا توجد حيوانات مفقودة تطابق معايير البحث الخاصة بك.</p>
+                <button class="btn-secondary" onclick="resetLostPetsFilters()" data-lang="fr">Réinitialiser les filtres</button>
+                <button class="btn-secondary hidden" onclick="resetLostPetsFilters()" data-lang="ar">إعادة تعيين الفلاتر</button>
+            </div>
+
+            <div style="background: #fff3cd; border: 1px solid #ffeaa7; border-radius: 8px; padding: 1.5rem; margin-top: 2rem;">
+                <h4 style="color: #856404; margin-bottom: 1rem;" data-lang="fr">
+                    <i class="fas fa-exclamation-triangle"></i> Conseils si vous trouvez un animal perdu
+                </h4>
+                <h4 style="color: #856404; margin-bottom: 1rem;" class="hidden" data-lang="ar">
+                    <i class="fas fa-exclamation-triangle"></i> نصائح إذا وجدت حيوانًا مفقودًا
+                </h4>
+                <ul style="color: #856404;">
+                    <li data-lang="fr">Approchez-vous doucement et vérifiez s'il porte une médaille</li>
+                    <li data-lang="ar" class="hidden">اقترب برفق وتحقق مما إذا كان يرتدي وسامًا</li>
+                    <li data-lang="fr">Prenez une photo et publiez-la sur notre plateforme</li>
+                    <li data-lang="ar" class="hidden">التقط صورة وانشرها على منصتنا</li>
+                    <li data-lang="fr">Contactez les refuges et vétérinaires locaux</li>
+                    <li data-lang="ar" class="hidden">اتصل بالملاجئ والأطباء البيطريين المحليين</li>
+                </ul>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // تحميل الحيوانات المفقودة عند فتح الصفحة
+        document.addEventListener('DOMContentLoaded', function() {
+            if (document.getElementById('lost-pets-page').classList.contains('active')) {
+                loadLostPetsPage();
+            }
+        });
+
+        async function loadLostPetsPage() {
+            try {
+                await animalsManager.loadLostPets();
+                updateLostPetsDisplay();
+            } catch (error) {
+                console.error('Erreur chargement page animaux perdus:', error);
+            }
+        }
+
+        function performLostPetsSearch() {
+            const searchInput = document.getElementById('lost-pets-search-input') || document.getElementById('lost-pets-search-input-ar');
+            const searchTerm = searchInput.value.trim();
+            // سيتم تطبيق البحث في المستقبل
+            updateLostPetsDisplay();
+        }
+
+        function filterLostPetsByType() {
+            // سيتم تطبيق التصفية في المستقبل
+            updateLostPetsDisplay();
+        }
+
+        function filterLostPetsByLocation() {
+            // سيتم تطبيق التصفية في المستقبل
+            updateLostPetsDisplay();
+        }
+
+        function resetLostPetsFilters() {
+            document.getElementById('lost-pets-type-filter').value = '';
+            document.getElementById('lost-pets-location-filter').value = '';
+            const searchInput = document.getElementById('lost-pets-search-input') || document.getElementById('lost-pets-search-input-ar');
+            searchInput.value = '';
+            updateLostPetsDisplay();
+        }
+
+        function updateLostPetsDisplay() {
+            const lostPetsGrid = document.getElementById('lost-pets-grid');
+            const noLostPetsFound = document.getElementById('no-lost-pets-found');
+            
+            if (animalsManager.lostPets.length === 0) {
+                lostPetsGrid.classList.add('hidden');
+                noLostPetsFound.classList.remove('hidden');
+            } else {
+                lostPetsGrid.classList.remove('hidden');
+                noLostPetsFound.classList.add('hidden');
+            }
+        }
+    </script>
+</section>
